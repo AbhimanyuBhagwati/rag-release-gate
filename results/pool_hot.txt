@@ -1,0 +1,7 @@
+baseline                    2816 chunks  pass rate 75.1%  questions that flip between runs 5
+same version again          2816 chunks  pass rate 74.8%  questions that flip between runs 6
+keyword search removed      2816 chunks  pass rate 70.5%  questions that flip between runs 4
+10% of docs missing         2585 chunks  pass rate 72.0%  questions that flip between runs 5
+25% of docs missing         2053 chunks  pass rate 57.3%  questions that flip between runs 6
+top 4 to top 2              2816 chunks  pass rate 69.5%  questions that flip between runs 7
+top 4 to top 8              2816 chunks  pass rate 79.1%  questions that flip between runs 7

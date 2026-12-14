@@ -1,0 +1,156 @@
+1
+00:00:00,700 --> 00:00:02,683
+You improve your company's chatbot.
+
+2
+00:00:02,683 --> 00:00:06,481
+A new prompt. A faster search. How do you know you didn't break it?
+
+3
+00:00:07,866 --> 00:00:11,619
+A good habit is to keep a hundred questions with known answers.
+
+4
+00:00:11,619 --> 00:00:13,705
+Before every release, ask them all.
+
+5
+00:00:13,705 --> 00:00:15,909
+If the score drops, block the update.
+
+6
+00:00:16,289 --> 00:00:21,068
+Sounds simple. But a chatbot doesn't give exactly the same answer every time.
+
+7
+00:00:21,448 --> 00:00:25,629
+We asked the same bot the same hundred questions,
+
+8
+00:00:25,629 --> 00:00:28,701
+again and again. The scores were 76,
+
+9
+00:00:28,701 --> 00:00:32,029
+75, 76, 75 and 74. Nothing had changed.
+
+10
+00:00:33,433 --> 00:00:35,751
+So what happens if you block on any drop?
+
+11
+00:00:35,751 --> 00:00:40,558
+We replayed thousands of releases where the new version was identical to the old one.
+
+12
+00:00:40,938 --> 00:00:43,264
+That rule blocked 36 percent of them.
+
+13
+00:00:43,264 --> 00:00:45,653
+More than one in three, for no reason.
+
+14
+00:00:46,033 --> 00:00:48,607
+People learn to ignore an alarm like that.
+
+15
+00:00:48,607 --> 00:00:50,875
+Then a real problem walks right past.
+
+16
+00:00:52,266 --> 00:00:54,269
+You could allow a little slack. Say,
+
+17
+00:00:54,269 --> 00:00:56,384
+a drop of up to two questions is fine.
+
+18
+00:00:56,763 --> 00:01:00,628
+For this steady bot, that works. Only 2 percent false alarms.
+
+19
+00:01:00,628 --> 00:01:03,479
+But then we tried a bot with a looser prompt,
+
+20
+00:01:03,479 --> 00:01:07,153
+whose answers vary more. The same rule blocked 18 percent.
+
+21
+00:01:07,533 --> 00:01:10,407
+So the rule is only safe until your bot changes.
+
+22
+00:01:10,407 --> 00:01:12,802
+And changing the bot is the whole point.
+
+23
+00:01:14,200 --> 00:01:17,442
+Here is a better idea. Ask the same questions again.
+
+24
+00:01:17,822 --> 00:01:20,469
+If a question goes wrong once, it could be luck.
+
+25
+00:01:20,469 --> 00:01:23,723
+But if the old version got it right five times out of five,
+
+26
+00:01:23,723 --> 00:01:26,646
+and the new one gets it wrong five times out of five,
+
+27
+00:01:26,646 --> 00:01:27,529
+that isn't luck.
+
+28
+00:01:27,909 --> 00:01:30,832
+So we ask all hundred questions, up to five times,
+
+29
+00:01:30,832 --> 00:01:35,040
+and look after each round. The moment it's clear that the new version is
+
+30
+00:01:35,040 --> 00:01:36,677
+worse, we stop and block it.
+
+31
+00:01:38,066 --> 00:01:41,809
+We tested it with an update that had quietly lost a tenth of its
+
+32
+00:01:41,809 --> 00:01:44,616
+documents. The true score fell by just 3 points.
+
+33
+00:01:44,996 --> 00:01:48,153
+One careful round caught it 2 percent of the time.
+
+34
+00:01:48,153 --> 00:01:51,374
+Up to five rounds caught it 95 percent of the time.
+
+35
+00:01:51,754 --> 00:01:53,973
+False alarms stayed at about 1 percent.
+
+36
+00:01:53,973 --> 00:01:56,760
+And when a quarter of the documents went missing,
+
+37
+00:01:56,760 --> 00:01:59,093
+it usually stopped after the first round.
+
+38
+00:02:00,500 --> 00:02:02,986
+So don't just ask whether the score dropped.
+
+39
+00:02:02,986 --> 00:02:04,681
+Ask again, until you are sure.
+

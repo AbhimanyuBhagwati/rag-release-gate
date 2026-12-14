@@ -1,0 +1,13 @@
+  200/420 llm calls
+  400/420 llm calls
+  200/303 llm calls
+  200/303 llm calls
+303 well-formed; dropped 65 the model fails even with the source, 3 it knows without the docs; kept 100
+  How does the system handle incremental updates to large tensors without performing full memory transfers between CPU and GPU?  =>  StagedWriteTensor
+  How does the logits processor handle token probabilities across multiple requests during sampling?  =>  batch granularity
+  What should be done to ensure only the vLLM process owner can access cache directories?  =>  Restrict file permissions
+  How can I configure a model to load and save KV blocks directly from disk using GPU storage capabilities?  =>  FSOffloadingSpec
+  How can the decode KV blocks be offloaded to a shared cache after completion in the decoder node?  =>  reuse_pd_transfer_engine
+  How can I load a model directly to the GPU using a pre-serialized tensor from an S3 endpoint with vLLM?  =>  Tensorizer
+  What is the required format for committing external actions in GitHub Actions to ensure version consistency?  =>  full 40-character commit SHA
+  Does vLLM require input data processing to adjust quantized model parameters?  =>  calibrating

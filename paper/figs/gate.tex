@@ -1,0 +1,9 @@
+\begin{tabular}{llllr}\toprule
+& \multicolumn{2}{c}{Up to five passes (three tries)} & \multicolumn{2}{c}{Betting (one try)}\\\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Update & Decisions & Passes used & Decision & Comparisons\\\midrule
+Same version again & ship, ship, ship & 5, 5, 5 & ship & 512\\
+Reworded prompt & block, block, block & 1, 2, 2 & block & 206\\
+10\% of docs missing after a failed sync & block, block, block & 2, 3, 4 & ship & 512\\
+25\% of docs missing after a failed sync & block, block, block & 1, 1, 1 & block & 46\\
+Only the top chunk & block, block, block & 1, 1, 1 & block & 54\\
+\bottomrule\end{tabular}

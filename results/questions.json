@@ -1,0 +1,502 @@
+[
+  {
+    "question": "How does the system handle incremental updates to large tensors without performing full memory transfers between CPU and GPU?",
+    "key": "StagedWriteTensor",
+    "file": "data/docs/vllm/design/model_runner_v2.md"
+  },
+  {
+    "question": "How does the logits processor handle token probabilities across multiple requests during sampling?",
+    "key": "batch granularity",
+    "file": "data/docs/vllm/features/custom_logitsprocs.md"
+  },
+  {
+    "question": "What should be done to ensure only the vLLM process owner can access cache directories?",
+    "key": "Restrict file permissions",
+    "file": "data/docs/vllm/usage/security.md"
+  },
+  {
+    "question": "How can I configure a model to load and save KV blocks directly from disk using GPU storage capabilities?",
+    "key": "FSOffloadingSpec",
+    "file": "data/docs/vllm/features/kv_offloading_usage.md"
+  },
+  {
+    "question": "How can the decode KV blocks be offloaded to a shared cache after completion in the decoder node?",
+    "key": "reuse_pd_transfer_engine",
+    "file": "data/docs/vllm/features/mooncake_store_connector_usage.md"
+  },
+  {
+    "question": "How can I load a model directly to the GPU using a pre-serialized tensor from an S3 endpoint with vLLM?",
+    "key": "Tensorizer",
+    "file": "data/docs/vllm/models/extensions/tensorizer.md"
+  },
+  {
+    "question": "What is the required format for committing external actions in GitHub Actions to ensure version consistency?",
+    "key": "full 40-character commit SHA",
+    "file": "data/docs/vllm/contributing/ci/dependency_hashes.md"
+  },
+  {
+    "question": "Does vLLM require input data processing to adjust quantized model parameters?",
+    "key": "calibrating",
+    "file": "data/docs/vllm/features/quantization/bnb.md"
+  },
+  {
+    "question": "How can I add a custom logging mechanism to monitor model performance during inference?",
+    "key": "Stat logger plugins",
+    "file": "data/docs/vllm/design/plugin_system.md"
+  },
+  {
+    "question": "How can I install precompiled kernels for vLLM's dependencies without letting them compile during startup?",
+    "key": "download-kernels",
+    "file": "data/docs/vllm/cli/README.md"
+  },
+  {
+    "question": "How does the system reduce host data motion when multiple readers access a large tensor?",
+    "key": "slotted shared-memory arena",
+    "file": "data/docs/vllm/design/shm_tensor_arena.md"
+  },
+  {
+    "question": "How are quantization methods and attention backends documented in the vLLM documentation?",
+    "key": "reference tables",
+    "file": "data/docs/vllm/contributing/README.md"
+  },
+  {
+    "question": "How can I implement a custom quantization method for Mixture of Experts layers in vLLM?",
+    "key": "FusedMoEMethodBase",
+    "file": "data/docs/vllm/features/quantization/README.md"
+  },
+  {
+    "question": "How does the system ensure compatibility between full and piecewise CUDA Graphs during execution?",
+    "key": "nested CUDA Graphs wrapper design",
+    "file": "data/docs/vllm/design/cuda_graphs.md"
+  },
+  {
+    "question": "How does a worker initiate communication with a remote engine before a formal handshake is completed?",
+    "key": "proactive handshake",
+    "file": "data/docs/vllm/design/nixl_kv_cache_lease.md"
+  },
+  {
+    "question": "How can I control the generation to stop after meta-actions in the Alpamayo2Super model?",
+    "key": "stop_token_ids",
+    "file": "data/docs/vllm/models/supported_models.md"
+  },
+  {
+    "question": "What quantization method is available for MoE models that uses lookup table-based quantization for the B-experts?",
+    "key": "lut_b_moe",
+    "file": "data/docs/vllm/features/quantization/online.md"
+  },
+  {
+    "question": "What parameter controls the threshold at which the UMBP system triggers eviction when DRAM usage is high?",
+    "key": "UMBP_DRAM_HIGH_WM",
+    "file": "data/docs/vllm/features/umbp_store_connector_usage.md"
+  },
+  {
+    "question": "How does the system handle different causal lengths for multiple query tokens in a request without requiring special case logic?",
+    "key": "metadata builder",
+    "file": "data/docs/vllm/design/rocm_octave.md"
+  },
+  {
+    "question": "Can a client add custom tools to the tool list after the initial tool definition?",
+    "key": "additional_tools",
+    "file": "data/docs/vllm/features/tool_calling.md"
+  },
+  {
+    "question": "How can I view the generated compiled code instead of binary files during debugging?",
+    "key": "compile_cache_save_format",
+    "file": "data/docs/vllm/design/torch_compile.md"
+  },
+  {
+    "question": "What strategy is used for slot-based decision generation in the model architecture?",
+    "key": "SlotLMStrategy",
+    "file": "data/docs/vllm/models/structured_decisions_models.md"
+  },
+  {
+    "question": "What environment variable should be set to ensure Triton uses a compatible ptxas version for SM90-and-newer GPUs when running on VR200 or R100?",
+    "key": "TRITON_PTXAS_BLACKWELL_PATH",
+    "file": "data/docs/vllm/getting_started/installation/gpu.cuda.inc.md"
+  },
+  {
+    "question": "How does llm-d improve cache reuse across multiple vLLM replicas during inference?",
+    "key": "prefix-aware routing",
+    "file": "data/docs/vllm/deployment/integrations/llm-d.md"
+  },
+  {
+    "question": "How can I configure the server to return decoded text along with token IDs in the response?",
+    "key": "output_mode",
+    "file": "data/docs/vllm/serving/online_serving/token_in_token_out.md"
+  },
+  {
+    "question": "Why is vLLM unable to determine the hardware it should run on?",
+    "key": "device type",
+    "file": "data/docs/vllm/usage/troubleshooting.md"
+  },
+  {
+    "question": "How does vLLM handle user requests that involve multi-step reasoning or tool invocation during generation?",
+    "key": "reasoning and tool calling parsers",
+    "file": "data/docs/vllm/governance/committers.md"
+  },
+  {
+    "question": "How can a two-tower vision encoder efficiently handle both global and local image patches during inference?",
+    "key": "dual-path graph mode",
+    "file": "data/docs/vllm/design/cuda_graphs_multimodal.md"
+  },
+  {
+    "question": "What is the default multiprocessing start method used in vLLM when running in a non-interactive environment?",
+    "key": "spawn",
+    "file": "data/docs/vllm/design/multiprocessing.md"
+  },
+  {
+    "question": "How can I configure a distributed key-value store with multi-level cache management for large-scale LLM inference?",
+    "key": "FlexKVConnectorV1",
+    "file": "data/docs/vllm/features/disagg_prefill.md"
+  },
+  {
+    "question": "How can I control whether logprobs are returned before or after logit post-processing in VLLM?",
+    "key": "logprobs-mode",
+    "file": "data/docs/vllm/usage/v1_guide.md"
+  },
+  {
+    "question": "What are the predefined quantization configurations available out of the box in the Quark online quantization plugin?",
+    "key": "Preset key",
+    "file": "data/docs/vllm/features/quantization/quark.md"
+  },
+  {
+    "question": "How does the system determine the total number of tokens processed in a single attention block when using context parallelism?",
+    "key": "effective_attention_block_size",
+    "file": "data/docs/vllm/serving/context_parallel_deployment.md"
+  },
+  {
+    "question": "What quantization option can be used to reduce memory usage when the draft model shares the target's unquantized lm_head?",
+    "key": "draft_lm_head_quantization",
+    "file": "data/docs/vllm/features/speculative_decoding/mtp.md"
+  },
+  {
+    "question": "How can I enable loading of model weights across different layers during training?",
+    "key": "layerwise",
+    "file": "data/docs/vllm/training/weight_updates/layerwise.md"
+  },
+  {
+    "question": "How many I/O threads should be configured for reading data from the filesystem tier in vLLM?",
+    "key": "n_read_threads",
+    "file": "data/docs/vllm/features/kv_offloading_usage.md"
+  },
+  {
+    "question": "What is the duration measured from sending a request to receiving the first streamed output in a benchmark?",
+    "key": "Time to first token (TTFT)",
+    "file": "data/docs/vllm/benchmarking/cli.md"
+  },
+  {
+    "question": "Does dynamic speculative decoding support using multiple GPU ranks for model parallelism in MoE models?",
+    "key": "data parallelism",
+    "file": "data/docs/vllm/features/speculative_decoding/dynamic_speculative_decoding.md"
+  },
+  {
+    "question": "How does the system determine the maximum size of memory buffers used for packing weight tensors during training?",
+    "key": "packed_buffer_size_bytes",
+    "file": "data/docs/vllm/training/weight_updates/engines/nccl.md"
+  },
+  {
+    "question": "What metric tracks the amount of data moved during each NIXL transfer?",
+    "key": "vllm:nixl_bytes_transferred",
+    "file": "data/docs/vllm/features/nixl_connector_usage.md"
+  },
+  {
+    "question": "How does the system maintain consistent text positioning across streamed token chunks for log probability reporting?",
+    "key": "logprob_text_offset",
+    "file": "data/docs/vllm/serving/online_serving/derenderer.md"
+  },
+  {
+    "question": "What parameter controls the host-side cache capacity per data-parallel replica in the HiSparseConnector?",
+    "key": "host_pool_gib",
+    "file": "data/docs/vllm/design/hisparse.md"
+  },
+  {
+    "question": "How does a training framework integrate with vLLM for weight updates without requiring custom code?",
+    "key": "VLLMWeightSyncClient",
+    "file": "data/docs/vllm/training/weight_updates/engines/base.md"
+  },
+  {
+    "question": "How can a non-classification model be transformed into a sequence classification model for use in token reward modeling?",
+    "key": "as_seq_cls_model",
+    "file": "data/docs/vllm/models/pooling_models/reward.md"
+  },
+  {
+    "question": "How do I ensure the multi-turn proxy reuses the KV cache across conversation turns during benchmarking?",
+    "key": "conversation_id",
+    "file": "data/docs/vllm/features/nixl_connector_usage.md"
+  },
+  {
+    "question": "How can I customize the questions sent in each prompt during a structured decisions benchmark?",
+    "key": "extra-body",
+    "file": "data/docs/vllm/benchmarking/cli.md"
+  },
+  {
+    "question": "How can I specify a per-layer pattern for shared and full attention in the index cache?",
+    "key": "index_topk_pattern",
+    "file": "data/docs/vllm/features/index_cache.md"
+  },
+  {
+    "question": "What is the default pseudorandom function used in watermarked token generation within vLLM?",
+    "key": "philox",
+    "file": "data/docs/vllm/features/watermarking.md"
+  },
+  {
+    "question": "How does the quantization process handle different layers in a model to balance accuracy and performance?",
+    "key": "layerwise",
+    "file": "data/docs/vllm/features/quantization/quark.md"
+  },
+  {
+    "question": "How can a server instance load both 2D and 3D LoRA adapters with different tensor structures from the same model?",
+    "key": "mixed-moe-lora-format",
+    "file": "data/docs/vllm/features/lora.md"
+  },
+  {
+    "question": "Does the system store the full sliding window state or only a compressed version for models with sliding window awareness?",
+    "key": "rebuild_sliding_window",
+    "file": "data/docs/vllm/features/umbp_store_connector_usage.md"
+  },
+  {
+    "question": "What type of cudagraphs are used in the default optimization level to improve performance?",
+    "key": "FULL_AND_PIECEWISE",
+    "file": "data/docs/vllm/design/optimization_levels.md"
+  },
+  {
+    "question": "How can I disable CUDAGraphs during model inference in vLLM?",
+    "key": "cudagraph_mode",
+    "file": "data/docs/vllm/design/debug_vllm_compile.md"
+  },
+  {
+    "question": "How do you deploy a multi-node vLLM service using declarative configuration in Kubernetes?",
+    "key": "ModelServing",
+    "file": "data/docs/vllm/deployment/integrations/kthena.md"
+  },
+  {
+    "question": "How can we track the effectiveness of prefix cache usage over time for monitoring purposes?",
+    "key": "hit rate",
+    "file": "data/docs/vllm/design/metrics.md"
+  },
+  {
+    "question": "What system limit must be configured to resolve Infiniband transport registration failures in a Kubernetes deployment with VLLM?",
+    "key": "ulimit -l",
+    "file": "data/docs/vllm/serving/expert_parallel_deployment.md"
+  },
+  {
+    "question": "Does the system support fusing attention computation with output quantization for models using MLA attention backends?",
+    "key": "fuse_attn_quant",
+    "file": "data/docs/vllm/design/fusions.md"
+  },
+  {
+    "question": "How does the system establish initial connectivity between trainer and inference sides during weight transfer?",
+    "key": "trainer_init",
+    "file": "data/docs/vllm/training/weight_updates/engines/nccl.md"
+  },
+  {
+    "question": "What hashing algorithm should be used for prefix cache in a FIPS-compliant environment?",
+    "key": "sha256",
+    "file": "data/docs/vllm/usage/security.md"
+  },
+  {
+    "question": "How can a trainer reuse the routing decisions from a rollout during the training forward pass?",
+    "key": "MoE routing replay",
+    "file": "data/docs/vllm/training/rollout_artifacts/routed_experts.md"
+  },
+  {
+    "question": "What parameter allows overriding the automatic selection of GEMM kernels for NVFP4 checkpoints on NVIDIA GPUs?",
+    "key": "linear-backend",
+    "file": "data/docs/vllm/features/quantization/modelopt.md"
+  },
+  {
+    "question": "What class should be implemented to handle common metadata across different mamba-like layers?",
+    "key": "attention meta-data",
+    "file": "data/docs/vllm/contributing/model/basic.md"
+  },
+  {
+    "question": "How are the original text segments used in retrieval determined?",
+    "key": "source ranges",
+    "file": "data/docs/vllm/models/pooling_models/token_embed.md"
+  },
+  {
+    "question": "How can users enable performance optimizations for the vision encoder in a multimodal model using VLLM?",
+    "key": "compile_mm_encoder",
+    "file": "data/docs/vllm/design/torch_compile_multimodal.md"
+  },
+  {
+    "question": "Can I use quantized AWQ models directly with the VLLM LLM class without additional preprocessing?",
+    "key": "auto_awq",
+    "file": "data/docs/vllm/features/quantization/auto_awq.md"
+  },
+  {
+    "question": "How does the plugin combine custom pooling parameters with the default ones during inference?",
+    "key": "merge_pooling_params",
+    "file": "data/docs/vllm/design/io_processor_plugins.md"
+  },
+  {
+    "question": "How does the kernel handle the preparation and finalization of inputs and outputs across multiple experts in a MoE model?",
+    "key": "FusedMoEModularKernel",
+    "file": "data/docs/vllm/design/fused_moe_modular_kernel.md"
+  },
+  {
+    "question": "How do I integrate vLLM with litellm for chat completion?",
+    "key": "hosted_vllm",
+    "file": "data/docs/vllm/deployment/frameworks/litellm.md"
+  },
+  {
+    "question": "What runtime mechanism activates AMD Zen 4 and Zen 5 CPU optimizations in the vLLM container?",
+    "key": "ZenCpuPlatform",
+    "file": "data/docs/vllm/getting_started/installation/cpu.x86.inc.md"
+  },
+  {
+    "question": "How can I configure the Streamlit app to connect to a custom vLLM server endpoint?",
+    "key": "VLLM_API_BASE",
+    "file": "data/docs/vllm/deployment/frameworks/streamlit.md"
+  },
+  {
+    "question": "How do I configure a vLLM instance to communicate with other data parallel ranks on a different node?",
+    "key": "data-parallel-address",
+    "file": "data/docs/vllm/serving/data_parallel_deployment.md"
+  },
+  {
+    "question": "How does the system manage different levels of input processing capacity in multimodal model execution?",
+    "key": "token budget",
+    "file": "data/docs/vllm/design/cuda_graphs_multimodal.md"
+  },
+  {
+    "question": "Can the model weights be loaded from disk instead of memory during inference?",
+    "key": "disk offload",
+    "file": "data/docs/vllm/features/engram.md"
+  },
+  {
+    "question": "How can I divide a long audio file into manageable segments to avoid interrupting speech during transcription?",
+    "key": "split_audio",
+    "file": "data/docs/vllm/features/multimodal_inputs.md"
+  },
+  {
+    "question": "How can a model access request-specific frontend or prompt options during transcription?",
+    "key": "vllm_xargs",
+    "file": "data/docs/vllm/contributing/model/transcription.md"
+  },
+  {
+    "question": "How does the team handle the initial assessment of a reported security issue?",
+    "key": "triaging the vulnerability",
+    "file": "data/docs/vllm/contributing/vulnerability_management.md"
+  },
+  {
+    "question": "How is the sum of exponential values computed across a thread block in the softmax computation?",
+    "key": "exp_sum",
+    "file": "data/docs/vllm/design/paged_attention.md"
+  },
+  {
+    "question": "How does batching RDMA work requests affect the performance of data transfers in MoRI?",
+    "key": "post_batch_size",
+    "file": "data/docs/vllm/features/moriio_connector_usage.md"
+  },
+  {
+    "question": "How can I monitor and visualize benchmark results automatically after each code commit?",
+    "key": "Performance Dashboard",
+    "file": "data/docs/vllm/benchmarking/README.md"
+  },
+  {
+    "question": "What metric tracks the cumulative count of failed KV-block receives in the decoder instance?",
+    "key": "vllm:mooncake_num_failed_recvs",
+    "file": "data/docs/vllm/features/mooncake_connector_usage.md"
+  },
+  {
+    "question": "What is the required parameter to specify engram layer settings when serving a model with n-gram embedding layers?",
+    "key": "engram-config",
+    "file": "data/docs/vllm/features/engram.md"
+  },
+  {
+    "question": "How can I configure a chat template to handle different reasoning effort levels that it doesn't natively support?",
+    "key": "reasoning_effort_map",
+    "file": "data/docs/vllm/features/reasoning_outputs.md"
+  },
+  {
+    "question": "How can I include an image in a multimodal embedding request?",
+    "key": "image_url",
+    "file": "data/docs/vllm/models/pooling_models/embed.md"
+  },
+  {
+    "question": "How do I identify the optimal configuration balance between per-user and per-GPU throughput in a benchmark?",
+    "key": "Pareto frontier",
+    "file": "data/docs/vllm/benchmarking/sweeps.md"
+  },
+  {
+    "question": "What configuration option can be used to restrict the domains from which vLLM can fetch media content?",
+    "key": "allowed-media-domains",
+    "file": "data/docs/vllm/features/multimodal_inputs.md"
+  },
+  {
+    "question": "How do I define how the prompt is constructed for an ASR model in vLLM?",
+    "key": "get_generation_prompt",
+    "file": "data/docs/vllm/contributing/model/transcription.md"
+  },
+  {
+    "question": "What is the maximum length of a suffix match in speculative decoding?",
+    "key": "suffix_decoding_max_tree_depth",
+    "file": "data/docs/vllm/features/speculative_decoding/README.md"
+  },
+  {
+    "question": "How can users interact with the Llama-3 model through a visual interface?",
+    "key": "GUI",
+    "file": "data/docs/vllm/deployment/frameworks/skypilot.md"
+  },
+  {
+    "question": "What is the parameter used to prepend a identifier to the generated trace and summary file names in profiling?",
+    "key": "profile_prefix",
+    "file": "data/docs/vllm/contributing/profiling.md"
+  },
+  {
+    "question": "Who currently holds the responsibility of reviewing pull requests and providing feedback to contributors?",
+    "key": "active reviewers",
+    "file": "data/docs/vllm/community/reviewers.md"
+  },
+  {
+    "question": "How can I view the detailed compilation stages and fused kernels generated by torch.compile during inference?",
+    "key": "tlparse",
+    "file": "data/docs/vllm/design/debug_vllm_compile.md"
+  },
+  {
+    "question": "How does the new model runner handle the integration of sampling techniques like Gumbel-max without relying on legacy design patterns?",
+    "key": "first principles",
+    "file": "data/docs/vllm/design/model_runner_v2.md"
+  },
+  {
+    "question": "How does the system handle the renewal of KV cache blocks when a decoder is waiting for a request to complete?",
+    "key": "kv_lease_duration",
+    "file": "data/docs/vllm/features/mooncake_connector_usage.md"
+  },
+  {
+    "question": "What scoring method is used when generating token-level vector representations for each token in a sequence?",
+    "key": "late-interaction",
+    "file": "data/docs/vllm/models/pooling_models/README.md"
+  },
+  {
+    "question": "How do you serialize the IPC handles for transmission over HTTP in a weight update request?",
+    "key": "ipc_handles_pickled",
+    "file": "data/docs/vllm/training/weight_updates/engines/ipc.md"
+  },
+  {
+    "question": "How does Connex handle the distribution and monitoring of training models across multiple engines?",
+    "key": "registry service",
+    "file": "data/docs/vllm/training/weight_updates/engines/connex.md"
+  },
+  {
+    "question": "How does vLLM handle the case when the original text is not available during multi-modal processing?",
+    "key": "Dummy Input Text",
+    "file": "data/docs/vllm/design/mm_processing.md"
+  },
+  {
+    "question": "What is the recommended sequence for loading layer weights to prevent excessive memory usage during layerwise reload?",
+    "key": "in order",
+    "file": "data/docs/vllm/training/weight_updates/layerwise.md"
+  },
+  {
+    "question": "How does vLLM modify the model configuration after loading it from Hugging Face?",
+    "key": "RoPE configuration",
+    "file": "data/docs/vllm/design/huggingface_integration.md"
+  },
+  {
+    "question": "What happens if layer names are not arranged in sequence within the metadata?",
+    "key": "contiguous",
+    "file": "data/docs/vllm/training/weight_updates/engines/sharded_rdt.md"
+  }
+]

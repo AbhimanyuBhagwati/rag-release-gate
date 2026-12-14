@@ -1,0 +1,16 @@
+# Example GitHub Actions job. Copy to .github/workflows/ in the repository of your bot.
+# It needs a self-hosted Apple Silicon runner that already serves the model on port 8100 (./serve.sh).
+name: answer-quality-gate
+on: { pull_request: { paths: ["bot/**", "docs/**"] } }
+jobs:
+  gate:
+    runs-on: [self-hosted, macOS, ARM64]
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo build --release -p evalgate
+      # Exit code 1 blocks the merge. The report lists the questions that got worse.
+      - run: target/release/evalgate gate --baseline bot/released.json --candidate bot/config.json | tee gate.json
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: gate-report, path: gate.json }

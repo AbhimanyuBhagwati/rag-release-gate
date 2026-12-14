@@ -1,0 +1,78 @@
+\documentclass[11pt]{article}
+\usepackage{style}
+\input{numbers}
+\title{\bfseries Run Until Sure: A Release Gate for Chatbots\\Whose Answers Change Every Time}
+\author{Abhimanyu Bhagwati}\date{\paperdate}
+\begin{document}\maketitle
+\begin{abstract}\noindent
+Teams often keep 100 test questions for a chatbot and block a release when the score drops. Because the bot samples its answers, the score also moves when nothing has changed. We build a documentation chatbot in Rust on a local language model, measure its pass rate on \nq questions under real updates with \calls generated answers, and replay thousands of releases from these measurements. Blocking on any drop stops \aaAny of releases that are identical to the old version. Allowing a drop of two questions looks safe for a steady bot (\aaTwo false alarms) but not for a less steady one (\loTwo). A careful test on a single pass is safe but misses an update that truly lowers the pass rate by \tenDrop points: it blocks \tenPair of the time. We propose repeating the question set up to five times, with an exact shuffle test after each pass, and stopping as soon as the evidence is clear. This blocks the same update \tenEarly of the time, keeps false alarms at or below \loEarly for both bots, and stops large failures after one pass. The gate is one command that fails the deployment.
+\end{abstract}
+
+\section{Introduction}
+Software teams run tests before every release and block the release if a test fails. Teams that run chatbots want the same habit: keep 100 questions with known answers, ask them all before each release, and block the update if the score drops. The trouble is that a chatbot that samples its answers gives a slightly different score every time. If the rule is ``block on any drop,'' a good release can be blocked by chance. If the rule allows a few points of slack, a real decline can pass.
+
+This is a question about error rates, and it can be measured. We build a documentation chatbot, create updates to it, some harmless and some harmful, and measure how often each blocking rule is wrong in each direction. We contribute:
+\begin{itemize}
+\item A test set built so that grading adds no noise: each of \nq questions has a short exact answer, and a string match decides.
+\item A comparison of common rules on the same bot, including the case that matters most in practice, where the update changes nothing.
+\item A simple rule that repeats the test set up to five times, looks after each pass, and stops as soon as the evidence is strong enough. It catches small declines that a single pass misses, and it keeps false alarms low even when the bot becomes less steady.
+\item A working gate in Rust that returns a non-zero exit code to stop a deployment.
+\end{itemize}
+
+\section{Related work}
+Miller~\cite{miller2024errorbars} argues that evaluations of language models should report error bars, and shows how paired comparisons reduce noise. Ma et al.~\cite{promptworse2023} describe how regression testing changes when the model behind an interface changes and its outputs are not deterministic. RETAIN~\cite{retain2024} supports people who inspect such regressions. Even at temperature zero, outputs may vary because of numerical effects in batched inference~\cite{nondet2025}. Using a model as a judge~\cite{zheng2023judge} adds its own errors, which we avoid with exact answers. Sequential tests that allow continuous monitoring come from A/B testing~\cite{johari2015always} and from testing by betting~\cite{waudbysmith2020betting}. We compare a method of the second kind with an exact shuffle (permutation) test on repeated runs. The statistics are not new; the comparison on a real bot is.
+
+\section{The bot and its test set}
+\paragraph{Bot.} The bot answers questions about vLLM~\cite{kwon2023vllm} from 255 pages of its public documentation. It splits pages at headings, ranks chunks by fused BM25 and dense scores~\cite{xiao2023bge}, and passes the best four to Qwen3-4B-Instruct~\cite{yang2025qwen3}, served by vLLM on a laptop. It samples at temperature 0.7. We repeat the main tests at temperature 1.3.
+
+\paragraph{Questions.} A model proposes questions, each with a short answer copied from the page, such as a flag name. We keep a question only if the bot's model answers it correctly when handed the source page, fails without it, and the answer does not appear in the question. The answer counts as right if it contains the key as whole words. These filters select questions that depend on retrieval, so the pass rate is not an estimate of general quality. We read all \nq. About a dozen have a loosely worded question or a vague key, which is typical of generated test sets; we left them in.
+
+\paragraph{Updates.} Each update changes one setting: fewer or more retrieved chunks, smaller chunks, compressed vectors, no keyword search, missing pages as after a failed sync, or a prompt without its instructions. One ``update'' is the same version again. We ask every version every question \samples times, each with its own random seed, which gives an estimated pass rate per question and version, from \calls answers in total.
+
+\section{Blocking rules}
+Let $x_i$ and $y_i$ be 1 if the old and new versions answer question $i$ correctly. The simple rules compare totals from one run of each version: block on \emph{any drop}, or on a drop of \emph{more than 2} questions. The \emph{paired test} looks only at questions whose result changed and blocks if losses outnumber gains by more than chance allows (exact sign test, one-sided, 5\%).
+
+\emph{Five passes} asks every question five times per version. If the update changed nothing, then the right answers to each question are divided between the two versions at random, so the old version's share follows a hypergeometric distribution. We add these over questions exactly and block if the old version's total is in the top 5\%. A question that always passes, or always fails, in both versions contributes nothing. This is the source of its power: one pass cannot tell a question that broke from one that flips by chance, but repeats can.
+
+\emph{Up to five passes} is the same test, applied after every pass, with a limit of 1\% at each look. The total false-alarm rate is then at most 5\% by the union bound. The gate stops and blocks as soon as one look crosses its limit.
+
+\emph{Betting} draws a random question, asks both versions again, and updates a running score. Start with $W_0=1$. After step $t$ with old result $x_t$ and new result $y_t$,
+\[W_t(\lambda)=W_{t-1}(\lambda)\,\bigl(1+\lambda(x_t-y_t)\bigr).\]
+The score grows when the old version is right and the new one is wrong. We average over five bet sizes $\lambda$ from 0.05 to 0.7 and block when the average reaches 20. If the new version is not worse on average over the test set, the expected score never rises above 1, so it reaches 20 with probability at most $1/20$ (Ville's inequality). This holds at every moment, so the gate may look after every answer. It ships after 500 comparisons without a verdict, which costs as many model calls as five full passes. For every rule, a ``ship'' means that no decline was demonstrated, not that none exists.
+
+\paragraph{Simulation.} To compare rules over thousands of releases without thousands of hours of inference, we treat the measured pass rates as the truth and draw answers from them, 4,000 times per update. In the identical-version case both sides use the same rates, so every block is a false alarm. We repeat that case with the version whose answers vary most, the \emph{loose bot}, whose prompt has lost its instructions. We then run the real gate, with fresh answers, on five updates. We added \emph{up to five passes} after we had seen how the other rules performed; its limits were set by the 5\% budget and not tuned.
+
+\section{Results}
+\subsection{How much do answers change?}
+Less than we expected. At temperature 0.7, only \flips of the \nq questions were sometimes right and sometimes wrong over \samples tries, and at temperature 1.3 it was \flipsHot. The wording changes more often than the fact. The updates themselves can change this: without its instructions, the bot flips on \flipsLoose questions. A rule tuned to a steady bot may therefore meet a less steady one later.
+
+\subsection{Simple rules}
+\begin{figure}[t]\centering\includegraphics[width=\linewidth]{figs/rules}\caption{Left: how often each rule blocks a version that is identical to the old one; the dashed line is 5\%. Right: how often it blocks versions that are truly worse. ``Any drop'' is left out on the right because it blocks almost everything.}\label{fig:rules}\end{figure}
+\begin{table}[t]\centering\small\setlength{\tabcolsep}{4pt}\input{figs/sim}\caption{Each rule over 4,000 simulated releases per update. A negative drop is an improvement. Betting and the pass rule have the same limit of 1,000 calls.}\label{tab:sim}\end{table}
+\Cref{fig:rules,tab:sim} compare the rules. Blocking on any drop stops \aaAny of releases in which nothing changed, even for this steady bot. Allowing a drop of two looks like a good compromise, with \aaTwo false alarms. But that number depends on the bot: for the loose bot it is \loTwo. A fixed allowance has no error rate that one can rely on.
+
+The careful test on a single pass has the opposite problem. It almost never blocks by mistake, and it almost never catches a small decline: an update that loses 10\% of the documents lowers the pass rate by \tenDrop points, and is blocked \tenPair of the time.
+
+\subsection{Repeating the questions}
+Five passes catch the same update \tenFive of the time, with \aaFive false alarms. Looking after each pass keeps most of that, \tenEarly, and needs \tenCalls model calls on average instead of 1,000. An update that loses a quarter of the documents, a drop of \bigDrop points, is usually blocked after the first pass, \bigEarly calls.
+
+Betting needs even fewer calls for that large failure (\bigBet), but it catches the small decline only \tenBet of the time within the same budget. It treats each comparison as a fresh draw and does not use the fact that the same question was asked before. Its advantage is the guarantee, which holds at every moment and needs no plan for when to look. Across all four identical-version cases, the false-alarm rate of these three rules stays at or below \maxFA, under the 5\% limit. At temperature 1.3 the ranking is the same: \htFive, \htEarly and \htBet for the 10\% update.
+
+\subsection{Updates are not what they seem}
+The simulation also shows which changes matter for this bot. Compressing vectors to 1 bit lowers the pass rate by only \oneBit points. Removing keyword search costs \kwDrop points, and a single careful pass would miss it about nine times out of ten. Passing eight chunks instead of four improves the pass rate by \topEight points.
+
+\subsection{The real gate}
+\begin{table}[t]\centering\small\input{figs/gate}\caption{The gate on the live bot, with new answers for every run. One pass is 200 model calls.}\label{tab:gate}\end{table}
+Simulated answers come from estimated pass rates, so we also ran the gate itself on five updates (\cref{tab:gate}). With up to five passes, it shipped the unchanged bot in \gateShip of \gateSame tries and blocked the three updates that the simulation had shown to be worse in \gateBlock of \gateBad. The large failures needed a single pass. The update that loses 10\% of the documents needed two to four, which is the reason to allow more than one. The fifth update, a reworded prompt, was not part of the simulation, so we do not know its true pass rate. It looks harmless to a reader, yet the gate blocked it in \rwBlock of \rwTries independent tries.
+
+Betting, tried once per update, blocked the large failures after about 50 comparisons. It shipped the version with 10\% of the documents missing: its score had reached \betEv of the 20 it needed when the budget ran out. The simulation predicts a miss of this kind in about four of ten releases. These few runs confirm that the gate works as built; they are too few to estimate error rates, for which \cref{tab:sim} is the better source. With nothing else running on the machine, one pass took about two minutes.
+
+\section{Limitations}
+One bot, one model, and one set of questions were tested. The pass rates that drive the simulation are themselves estimates from \samples samples, and simulated answers are independent given the rates, which real failures during one outage would not be. The guarantee concerns the average over these \nq questions, and says nothing about questions users ask that the set does not cover. Exact-match grading suits facts and not open-ended answers; with a model as judge, its errors would add noise that the gate does not know about.
+
+\section{Conclusion}
+One hundred questions are enough to catch a small decline, if they are asked more than once and the test uses the repeats. Most questions give the same verdict every time, so when one changes sides for good, that is strong evidence. A single pass cannot see this, and a fixed allowance hides it. Asking up to five times and stopping early costs little when the update is bad, and is worth the wait when it is not.
+
+\disclosure
+\bibliographystyle{unsrtnat}\bibliography{refs}
+\end{document}

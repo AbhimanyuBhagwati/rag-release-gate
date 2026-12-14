@@ -1,0 +1,188 @@
+1
+00:00:00,700 --> 00:00:04,930
+In part one, we saw that asking the same questions again makes a release
+
+2
+00:00:04,930 --> 00:00:07,927
+test far more reliable. Here is how the test works,
+
+3
+00:00:07,927 --> 00:00:10,513
+what we compared it with, and what it costs.
+
+4
+00:00:11,900 --> 00:00:16,518
+First, the questions. Ours are about the documentation of v L L M,
+
+5
+00:00:16,518 --> 00:00:20,017
+a program that runs AI models. Each has one short,
+
+6
+00:00:20,017 --> 00:00:22,886
+exact answer, like the name of a setting.
+
+7
+00:00:23,266 --> 00:00:27,375
+We kept a question only if the AI gets it right when it sees the page,
+
+8
+00:00:27,375 --> 00:00:31,778
+and gets it wrong when it doesn't. So the question really tests the search.
+
+9
+00:00:32,158 --> 00:00:34,632
+And a simple text match does the grading.
+
+10
+00:00:34,632 --> 00:00:38,494
+If an AI did the grading, its own mistakes would add more noise.
+
+11
+00:00:39,900 --> 00:00:43,128
+Then we asked the same bot every question 16 times.
+
+12
+00:00:43,128 --> 00:00:45,597
+Most questions always end the same way.
+
+13
+00:00:45,597 --> 00:00:49,585
+Only 4 of the hundred were sometimes right and sometimes wrong.
+
+14
+00:00:49,965 --> 00:00:52,579
+But take the instructions out of the prompt,
+
+15
+00:00:52,579 --> 00:00:57,688
+and 27 of them start to flip. The wording of a prompt changes how steady your test is.
+
+16
+00:00:59,099 --> 00:01:01,576
+The test itself is like shuffling cards.
+
+17
+00:01:01,576 --> 00:01:04,733
+Take one question. Five tries with the old version,
+
+18
+00:01:04,733 --> 00:01:09,190
+and five with the new one. Say we end up with five right and five wrong.
+
+19
+00:01:09,570 --> 00:01:13,643
+If nothing changed, the right answers should land on either side at
+
+20
+00:01:13,643 --> 00:01:18,140
+random, like shuffled cards. All five landing on the old side happens once
+
+21
+00:01:18,140 --> 00:01:20,450
+in two hundred and fifty-two shuffles.
+
+22
+00:01:20,830 --> 00:01:24,838
+The test adds up that kind of surprise over all hundred questions.
+
+23
+00:01:24,838 --> 00:01:27,388
+If the total is too surprising, it blocks.
+
+24
+00:01:27,388 --> 00:01:31,092
+A question that never flips, in either version, adds nothing.
+
+25
+00:01:32,500 --> 00:01:35,867
+We compared it with other rules on identical versions,
+
+26
+00:01:35,867 --> 00:01:40,420
+where every block is a mistake. Simple rules depend on how steady the bot
+
+27
+00:01:40,420 --> 00:01:43,913
+is. The repeated test stays under five percent for both.
+
+28
+00:01:44,293 --> 00:01:47,069
+Then on an update that is 3 points worse.
+
+29
+00:01:47,069 --> 00:01:49,710
+One careful round almost never sees it.
+
+30
+00:01:49,710 --> 00:01:53,232
+Up to five rounds catches it 95 percent of the time.
+
+31
+00:01:53,612 --> 00:01:56,702
+We also tried a method that keeps score like a bet,
+
+32
+00:01:56,702 --> 00:01:59,308
+one random question at a time. It's clever,
+
+33
+00:01:59,308 --> 00:02:02,157
+and it spots big failures with fewer questions.
+
+34
+00:02:02,157 --> 00:02:06,945
+But with the same budget, it caught this small one only 60 percent of the time.
+
+35
+00:02:08,333 --> 00:02:12,839
+What does it cost? Five rounds for both versions is a thousand model
+
+36
+00:02:12,839 --> 00:02:16,086
+calls. A bad failure stops after the first round,
+
+37
+00:02:16,086 --> 00:02:20,194
+two hundred calls. Our 3-point drop took about 700 on average.
+
+38
+00:02:20,574 --> 00:02:23,737
+But when the update is fine, it runs all five rounds.
+
+39
+00:02:23,737 --> 00:02:25,588
+That's the price of being sure.
+
+40
+00:02:27,000 --> 00:02:30,127
+In practice, it's one command in your release process.
+
+41
+00:02:30,127 --> 00:02:32,908
+It exits with an error when the update is worse,
+
+42
+00:02:32,908 --> 00:02:36,557
+so the deployment stops. And it lists the questions that broke.
+
+43
+00:02:36,937 --> 00:02:39,671
+It's written in Rust, and the AI runs locally,
+
+44
+00:02:39,671 --> 00:02:41,396
+so it needs no cloud service.
+
+45
+00:02:42,800 --> 00:02:47,080
+Two limits to remember. The test only knows about the questions you give
+
+46
+00:02:47,080 --> 00:02:49,636
+it. And passing means no problem was found,
+
+47
+00:02:49,636 --> 00:02:54,213
+not that there is none. The paper and all the code are in the project folder.
+

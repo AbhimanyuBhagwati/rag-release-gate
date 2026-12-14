@@ -1,0 +1,16 @@
+\begin{tabular}{lrrrrrrrrr}\toprule
+& & \multicolumn{6}{c}{Blocked, \% of simulated releases} & \multicolumn{2}{c}{Mean calls}\\\cmidrule(lr){3-8}\cmidrule(lr){9-10}
+Update & Drop & Any & $>$2 & 1 pass & Bet & 5 passes & Up to 5 & Bet & Up to 5\\\midrule
+Same version again & +0.0 & 35.9 & 1.6 & 0.0 & 0.0 & 2.4 & 0.8 & 1,000 & 998\\
+Loose bot, same version & +0.0 & 42.5 & 18.3 & 1.8 & 1.4 & 3.0 & 1.6 & 993 & 993\\
+\midrule
+Top 4 to top 8 & $-$3.6 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 1,000 & 1,000\\
+1-bit vectors & +0.2 & 40.9 & 2.3 & 0.0 & 1.8 & 0.0 & 0.0 & 990 & 1,000\\
+10\% of docs missing & +3.2 & 99.1 & 72.4 & 1.7 & 60.0 & 99.8 & 95.1 & 738 & 696\\
+Keyword search removed & +4.4 & 100.0 & 97.8 & 11.3 & 85.9 & 100.0 & 100.0 & 569 & 493\\
+Tiny chunks & +5.1 & 100.0 & 99.5 & 0.8 & 71.2 & 100.0 & 100.0 & 651 & 562\\
+Top 4 to top 2 & +5.9 & 100.0 & 100.0 & 26.6 & 91.8 & 100.0 & 100.0 & 482 & 425\\
+Top 4 to top 1 & +16.1 & 100.0 & 100.0 & 100.0 & 100.0 & 100.0 & 100.0 & 145 & 200\\
+25\% of docs missing & +18.4 & 100.0 & 100.0 & 100.0 & 100.0 & 100.0 & 100.0 & 108 & 200\\
+Prompt loses its rules & +26.8 & 100.0 & 100.0 & 100.0 & 100.0 & 100.0 & 100.0 & 71 & 200\\
+\bottomrule\end{tabular}

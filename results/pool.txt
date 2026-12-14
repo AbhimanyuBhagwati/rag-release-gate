@@ -1,0 +1,11 @@
+baseline                    2816 chunks  pass rate 75.2%  questions that flip between runs 4
+same version again          2816 chunks  pass rate 75.1%  questions that flip between runs 3
+1-bit vectors               2816 chunks  pass rate 75.1%  questions that flip between runs 4
+keyword search removed      2816 chunks  pass rate 70.9%  questions that flip between runs 2
+10% of docs missing         2585 chunks  pass rate 72.1%  questions that flip between runs 4
+25% of docs missing         2053 chunks  pass rate 56.8%  questions that flip between runs 4
+top 4 to top 2              2816 chunks  pass rate 69.4%  questions that flip between runs 3
+top 4 to top 1              2816 chunks  pass rate 59.2%  questions that flip between runs 5
+tiny chunks                 6374 chunks  pass rate 70.2%  questions that flip between runs 3
+prompt loses its rules      2816 chunks  pass rate 48.4%  questions that flip between runs 27
+top 4 to top 8              2816 chunks  pass rate 78.9%  questions that flip between runs 5

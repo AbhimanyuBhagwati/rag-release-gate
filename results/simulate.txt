@@ -1,0 +1,12 @@
+update                       drop | block rate %: any drop, drop>2, drop>5, paired test, five passes, betting, passes with early stop | mean calls: betting, passes
+same version again           +0.0 |   35.9    1.6    0.0    0.0    2.4    0.0    0.8 | 1000 998
+1-bit vectors                +0.2 |   40.9    2.3    0.0    0.0    0.0    1.8    0.0 | 990 1000
+keyword search removed       +4.4 |  100.0   97.8   12.2   11.3  100.0   85.9  100.0 | 569 493
+10% of docs missing          +3.2 |   99.1   72.4    1.7    1.7   99.8   60.0   95.1 | 738 696
+25% of docs missing         +18.4 |  100.0  100.0  100.0  100.0  100.0  100.0  100.0 | 108 200
+top 4 to top 2               +5.9 |  100.0  100.0   62.0   26.6  100.0   91.8  100.0 | 482 425
+top 4 to top 1              +16.1 |  100.0  100.0  100.0  100.0  100.0  100.0  100.0 | 145 200
+tiny chunks                  +5.1 |  100.0   99.5   34.4    0.8  100.0   71.2  100.0 | 651 562
+prompt loses its rules      +26.8 |  100.0  100.0  100.0  100.0  100.0  100.0  100.0 | 71 200
+top 4 to top 8               -3.6 |    0.0    0.0    0.0    0.0    0.0    0.0    0.0 | 1000 1000
+prompt loses its rules, same version again   +0.0 |   42.5   18.3    2.3    1.8    3.0    1.4    1.6 | 993 993
